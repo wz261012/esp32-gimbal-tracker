@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+web.log
+web.err
+*.jpg
+*.png
+build*/
+!docs/*.png
