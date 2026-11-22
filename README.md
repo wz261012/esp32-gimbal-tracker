@@ -10,6 +10,22 @@
 
 ---
 
+## English Summary
+
+An ESP32 drives two 20 KG servos (pan-tilt) while a **PC** does the vision with OpenCV.
+A web console shows the camera stream on the left and controls on the right.
+
+- **Detection**: YuNet face (98-100% hit rate), HSV color, template matching (click to lock)
+- **Control**: 30 Hz, time-limited angular rate (3.5 deg/step pan, 2 deg/step tilt), 20 px deadband, 0.45 s coasting on detection dropouts
+- **Measured**: 100% detection over 30 s (static / slow / fast head movement); axis cross-coupling 1-2%
+- **Known limits**: face range 0.6-1.5 m, diagonal fast motion drops detection to ~42%, no human-body tracking
+- **Hardware cost**: about ¥283 per unit (servos ¥130, camera ¥108, rest ¥45)
+- Docs: `docs/STAGES.md` (full engineering log, Chinese) · `docs/COST.md` (BOM)
+
+> Firmware and PC code comments are in Chinese; identifiers are English.
+
+---
+
 ## 实物
 
 ![实物](docs/images/hardware.jpg)
@@ -176,8 +192,8 @@ pc/gimbal_web.py              电脑端主程序（检测 + 控制 + 网页）
 pc/models/…yunet….onnx        YuNet 人脸模型（缺失时自动退回 Haar）
 pc/coupling_test.py           两轴耦合测量脚本
 pc/start.cmd                  Windows 一键启动（清旧实例/开浏览器/自动重启）
-docs/阶段记录.md              开发过程、实测数据、失败的尝试（最有参考价值）
-docs/成本核算.md              BOM 与实际价格
+docs/STAGES.md              开发过程、实测数据、失败的尝试（最有参考价值）
+docs/COST.md              BOM 与实际价格
 ```
 
 ## 九、第三方许可
