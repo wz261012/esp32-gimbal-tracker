@@ -242,5 +242,7 @@ docs/COST.md              BOM 与实际价格
 
 ## 九、第三方许可
 
-- `pc/models/face_detection_yunet_2023mar.onnx` 来自 [OpenCV Zoo](https://github.com/opencv/opencv_zoo)，遵循其原许可（MIT）。
-- 本项目代码：MIT，见 `LICENSE`。
+- `pc/models/face_detection_yunet_2023mar.onnx` 来自 [OpenCV Zoo · face_detection_yunet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)：**模型文件本身是 MIT**，版权归 `Copyright (c) 2020 Shiqi Yu`，许可全文见 [`pc/models/LICENSE-YuNet.txt`](pc/models/LICENSE-YuNet.txt)。
+- 注意区分：MIT 只针对这个模型文件；**OpenCV Zoo 仓库整体是 Apache-2.0**，两个别混。
+- 本项目自身代码（Python、固件、网页）：MIT，见 [`LICENSE`](LICENSE)。
+- 若把本项目打包成 exe 再分发，除本仓库许可外，还需一并附带 OpenCV（Apache-2.0）与 NumPy（BSD-3-Clause）的许可文本。
