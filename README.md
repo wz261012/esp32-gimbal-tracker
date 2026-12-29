@@ -8,6 +8,36 @@
 
 ![状态](https://img.shields.io/badge/status-working-brightgreen) ![python](https://img.shields.io/badge/python-3.12-blue) ![opencv](https://img.shields.io/badge/opencv-4.14-blue)
 
+## 3 分钟上手
+
+> 先说最容易搞错的一点：**摄像头插电脑，不插 ESP32**。ESP32 只负责收角度、转舵机，视觉全在 PC 上跑。
+
+**需要的东西**（单台约 ¥283，明细见 [docs/COST.md](docs/COST.md)）
+
+| 件 | 规格 | 要点 |
+|---|---|---|
+| 主控 | 经典 ESP32 + 30P 扩展板 | 扩展板 ¥3.9 够用，不用自己画电源板 |
+| 舵机 ×2 | RDS3218 20KG 金属齿 | PAN→GPIO14，TILT→GPIO13，与板子共地 |
+| 摄像头 | UVC 免驱 1080p30 广角 | 插电脑 USB，别插板子 |
+| 支架 | 两轴亚克力/铝支架 | 本结构是「下=俯仰、上=左右」 |
+
+**四步跑起来**
+
+1. **烧固件（约 1 分钟）**：下 [Release v1.0](https://github.com/wz261012/esp32-gimbal-tracker/releases/tag/v1.0) 里的 `gimbal_ctrl.ino.merged.bin`，用 ESP32 Flash Download Tool 按地址 `0x0` 烧；要改代码就用 Arduino IDE 打开 `firmware/servo-test-web.ino`。
+2. **拿到板子 IP**：烧完串口会打印 IP，浏览器能打开 `http://<板子IP>/` 出网页控制台就算通了。
+3. **跑电脑端**：`pip install opencv-python numpy` → 改 `pc/gimbal_web.py` 顶部的 `ESP_IP` → `python pc/gimbal_web.py --port 8080`（Windows 直接双击 `pc/start.cmd`）。
+4. **点「人脸」**：打开 `http://127.0.0.1:8080`，点「人脸」自动追；只想追某个人就点画面里那张脸（点谁追谁）。
+
+**别踩这三个坑**
+
+- 摄像头同一时刻只能被一个进程打开，先关掉微信/QQ 的视频功能，否则拿到 0 帧；
+- Windows 上必须 `cv2.CAP_MSMF`，且不要设 MJPG/FPS 属性，否则取不到帧；
+- 背对亮窗户 = 0 检出，7 种预处理都救不回来，只能换朝向或补光。
+
+跑通之后再回来看第五节「关键设计」和 `docs/STAGES.md`，那里才是踩坑换来的细节。
+
+
+
 ---
 
 ## English Summary
